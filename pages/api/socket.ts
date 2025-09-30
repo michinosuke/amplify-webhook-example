@@ -1,9 +1,10 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { Server as ServerIO } from 'socket.io';
 import { Server as NetServer } from 'http';
+import { Socket as NetSocket } from 'net';
 
 export interface NextApiResponseServerIO extends NextApiResponse {
-  socket: {
+  socket: NetSocket & {
     server: NetServer & {
       io: ServerIO;
     };
